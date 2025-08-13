@@ -1,0 +1,438 @@
+/* =========================
+   Global
+========================= */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: #001f4d;              /* Dark text */
+  background: whitesmoke;      /* Smoke white background */
+}
+
+/* =========================
+   Header (Keep as-is)
+========================= */
+.main-header {
+  background-color: #001f4d;   /* Dark Blue */
+  color: white;
+  text-align: center;
+  padding: 40px;
+  font-size: 28px;
+  font-weight: bold;
+}
+.main-header p {
+  max-width: 1000px;
+  margin: 10px auto 0;
+  line-height: 1.6;
+}
+
+/* =========================
+   Team Section
+========================= */
+.team-section {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.team-section h2 {
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+/* Card Container */
+.team-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;                  /* smaller gap to reduce empty space */
+}
+
+/* Card Style — smaller size */
+.team-card {
+  width: 220px;               /* was 250px */
+  height: 320px;              /* was 350px */
+  perspective: 1000px;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.team-card:hover .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* Front */
+.card-front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card-front img {
+  width: 100%;
+  height: 180px;           /* reduced to fit smaller card */
+  object-fit: cover;
+}
+
+.card-front h3 {
+  margin: 10px 0 4px;
+  font-size: 18px;
+  color: #001f4d;
+}
+
+.card-front p {
+  color: #555;
+  margin: 0;
+}
+
+/* Back */
+.card-back {
+  background: #f0f0f0;
+  color: #001f4d;
+  text-align: center;
+  transform: rotateY(180deg);
+  padding: 20px;
+}
+
+.social-icons {
+  margin-top: 16px;
+}
+
+.social-icons a {
+  color: #001f4d;
+  font-size: 18px;
+  margin: 0 10px;
+  text-decoration: none;
+}
+
+.social-icons a:hover {
+  color: #f7b500;
+}
+
+/* =========================
+   Job Openings (make bg white, box bigger)
+========================= */
+.sales-section {
+  width: 100%;
+  padding: 50px 20px;
+  background: #ffffff;           /* changed from blue to white */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sales-box {
+  background: #ffffff;
+  color: rgb(23, 23, 101);
+  padding: 30px 40px;
+  border-radius: 12px;
+  width: 80%;                    /* bigger container width */
+  max-width: 960px;              /* cap width on large screens */
+  text-align: left;
+  margin: 0 auto;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+/* Light yellow glow on hover (job section boxes) */
+.sales-box:hover {
+  box-shadow:
+    0 0 0 2px rgba(255, 235, 120, 0.9),
+    0 10px 28px rgba(0,0,0,0.15);
+  transform: translateY(-2px);
+}
+
+.sales-box h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+/* Buttons inside Job Openings */
+.btn-container { margin-top: 15px; }
+
+.btn {
+  display: inline-block;
+  padding: 10px 24px;
+  margin: 6px;
+  border-radius: 999px;          /* capsule shape */
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: 0.25s;
+}
+
+.btn-primary,
+.btn-secondary {
+  background-color: rgb(214, 189, 51); /* dark yellow */
+  color: rgb(9, 9, 62);
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+  background-color: rgb(9, 9, 62);     /* dark blue hover */
+  color: #fff;
+}
+
+/* =========================
+   CTA: Join B School Buzz (slightly smaller than Job box)
+========================= */
+.cta-section {
+  background: #ffffff;
+  color: rgb(9, 9, 62);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  border-radius: 15px;
+  padding: 24px 28px;
+  width: 75%;
+  max-width: 760px;               /* smaller than sales-box max */
+  margin: 40px auto 0;
+  border: 2px solid rgb(9, 9, 62);
+}
+
+/* Light yellow glow on hover (cta section) */
+.cta-section:hover {
+  box-shadow:
+    0 0 0 2px rgba(255, 235, 120, 0.9),
+    0 10px 28px rgba(0,0,0,0.15);
+  transform: translateY(-2px);
+}
+
+.sales-box h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.cta-content p { margin: 4px 0; }
+
+.cta-content h2 {
+  font-size: 1.8rem;
+  margin-top: 10px;
+}
+
+.cta-button button {
+  background-color: rgb(214, 189, 51);
+  color: rgb(9, 9, 62);
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.cta-button button:hover {
+  background-color: rgb(9, 9, 62);
+  color: #fff;
+}
+
+/* =========================
+   Application Form
+========================= */
+.form-section { margin-top: 40px; }
+
+.form-container {
+  display: flex;
+  background: whitesmoke;
+  color: #001f4d;
+  max-width: 700px;
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 6px 22px rgba(0,0,0,0.08);
+}
+
+/* Light yellow glow on hover (application box ) */
+.form-section:hover {
+  box-shadow:
+    0 0 0 2px rgba(255, 235, 120, 0.9),
+    0 10px 28px rgba(0,0,0,0.15);
+  transform: translateY(-2px);
+}
+
+.sales-box h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+/* Left Side Welcome Box — dark blue */
+.form-welcome {
+  flex: 1;
+  background: #001f4d;        /* changed to dark blue */
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 50px;
+}
+.form-welcome h1 { font-size: 2rem; margin: 0 0 8px; }
+.form-welcome h2 { margin: 0; }
+
+/* Right Side Form */
+.form-box {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.form-box h2 { margin: 0 0 18px; }
+
+.input-group {
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.input-group i { margin-right: 10px; color: #8a8a8a; }
+
+.input-group input,
+.input-group textarea {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-family: inherit;
+  color: #001f4d;
+}
+
+.input-group textarea { resize: vertical; min-height: 110px; }
+
+/* Submit Button — dark yellow; hover → dark blue */
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  background: rgb(214, 189, 51);   /* dark yellow */
+  color: rgb(9, 9, 62);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: 0.25s;
+}
+
+.login-btn:hover {
+  background: rgb(9, 9, 62);       /* dark blue hover */
+  color: #fff;
+}
+
+/* =========================
+   Footer
+========================= */
+.footer {
+  background: #001f4d;             /* Dark Blue */
+  color: white;
+  padding: 50px 20px;
+}
+
+.footer-top h2 { color: #f7b500; }
+.footer-top p { color: #ffffff; }
+
+.subscribe-form input {
+  background: #f0f0f0;
+  color: #001f4d;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-right: 8px;
+}
+
+.subscribe-form button {
+  background: #f7b500;             /* Yellow button */
+  color: #001f4d;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.footer-links ul { list-style: none; padding: 0; margin: 0; }
+.footer-links ul li a { color: #ffffff; text-decoration: none; }
+.footer-links ul li a:hover { color: #f7b500; }
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+  max-width: 1100px;
+  margin: 20px auto 0;
+}
+
+.footer-about,
+.footer-links,
+.footer-contact {
+  flex: 1;
+  min-width: 250px;
+}
+
+/* =========================
+   Section Spacing Harmony
+========================= */
+.sales-section,
+.cta-section,
+.form-section {
+  /* uniform spacing between big blocks */
+  margin-top: 40px;
+}
+
+/* Mobile view */
+@media (max-width: 768px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* For screens smaller than 768px (mobile/tablet) */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column; /* Side by side se niche la dega */
+    align-items: center;
+  }
+
+  .about-section,
+  .vision-section,
+  .mission-section {
+    width: 90%; /* Mobile me full width ke kareeb */
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-size: 1.5rem; /* Heading thodi chhoti */
+    text-align: center;
+  }
+
+  p {
+    font-size: 1rem; /* Text thoda compact */
+    text-align: center;
+  }
+}
